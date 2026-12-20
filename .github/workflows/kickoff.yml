@@ -1,0 +1,37 @@
+name: Kickoff (impor sumber)
+
+on:
+  workflow_dispatch:
+    inputs:
+      bundle_url:
+        description: 'URL publik tarball sumber'
+        required: true
+      bundle_sha256:
+        description: 'SHA-256 tarball'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  seed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Unduh dan verifikasi bundel
+        run: |
+          curl -fsSL "${{ inputs.bundle_url }}" -o /tmp/bundle.tar.gz
+          echo "${{ inputs.bundle_sha256 }}  /tmp/bundle.tar.gz" | sha256sum -c -
+
+      - name: Ekstrak ke repo lalu push
+        run: |
+          git rm -q .github/workflows/kickoff.yml
+          tar -xzf /tmp/bundle.tar.gz -C .
+          git add -A
+          git config user.name "krisnasetya18-collab"
+          git config user.email "353886097+krisnasetya18-collab@users.noreply.github.com"
+          git commit -m "feat: impor CPNS 2026 Monitor (UI, skrip sinkronisasi, workflow auto-deploy)"
+          git push origin HEAD:main
