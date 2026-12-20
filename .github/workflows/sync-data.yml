@@ -1,0 +1,81 @@
+name: Sinkronisasi data & deploy CPNS 2026
+
+on:
+  schedule:
+    # Tiap 20 menit. Cron GitHub memakai UTC.
+    - cron: '*/20 * * * *'
+  workflow_dispatch:
+    inputs:
+      snapshot_file:
+        description: 'Opsional: path berkas JSON snapshot pelamar baru di repo (lihat scripts/add-snapshot.mjs)'
+        required: false
+        default: ''
+      offline:
+        description: 'Hanya bangun ulang statistik dari berkas rilis (tanpa ambil formasi SSCASN)'
+        required: false
+        default: 'false'
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  sync-build-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Pasang dependensi
+        run: npm ci
+
+      - name: Tambah snapshot pelamar (opsional, dari workflow_dispatch)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.snapshot_file != '' }}
+        run: node scripts/add-snapshot.mjs "${{ inputs.snapshot_file }}" --offline
+
+      - name: Sinkronkan data resmi
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.snapshot_file != '') }}
+        run: node scripts/sync.mjs ${{ (github.event_name == 'workflow_dispatch' && inputs.offline == 'true') && '--offline' || '' }}
+
+      - name: Commit perubahan data (kalau ada)
+        run: |
+          git config user.name "cpns-monitor-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/formasi-ringkas.json public/data/applicants.json public/data/history.json public/data/releases/applicants-releases.json
+          if git diff --cached --quiet; then
+            echo "Tidak ada perubahan data."
+          else
+            git commit -m "chore(data): sinkronisasi otomatis data CPNS 2026 $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push
+          fi
+
+      - name: Build situs
+        run: npm run build
+
+      - name: Konfigurasi GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Unggah hasil build
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy ke GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
