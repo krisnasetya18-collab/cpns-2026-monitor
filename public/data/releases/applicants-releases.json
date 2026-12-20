@@ -1,0 +1,359 @@
+{
+  "catatan": "Snapshot statistik pelamar CPNS 2026 per instansi. Sumber utama: rilis BKN (@bkngoidofficial) yang disalin dari pemberitaan. Tambah snapshot baru dengan `node scripts/add-snapshot.mjs` atau edit berkas ini lalu jalankan `node scripts/sync.mjs --offline`.",
+  "releases": [
+    {
+      "id": "2026-12-18-0900",
+      "waktuData": "2026-12-18T09:00:00+07:00",
+      "waktuLabel": "18 Desember 2026, 09.00 WIB",
+      "resmi": false,
+      "statusLabel": "Rilis BKN @bkngoidofficial (disalin dari pemberitaan)",
+      "sumber": {
+        "nama": "BKN @bkngoidofficial via Detikcom",
+        "url": "https://www.detik.com/sumut/berita/d-8803803/update-pelamar-cpns-2026-2027-tembus-2-19-juta-ini-rincian-23-instansi"
+      },
+      "sumberLain": [
+        {
+          "nama": "PejuangASN.id",
+          "url": "https://pejuangasn.id/article/update-bkn-pelamar-cpns-20262027-tembus-2-juta-submit-lewati-60-data-18-desember-2026"
+        }
+      ],
+      "nasional": {
+        "pelamar": 2190524,
+        "submit": 1329711
+      },
+      "rows": {
+        "kemenhut": {
+          "pelamar": 341558,
+          "submit": 210770
+        },
+        "kemenimipas": {
+          "pelamar": 287625,
+          "submit": 177461
+        },
+        "kemenkum": {
+          "pelamar": 202095,
+          "submit": 132462
+        },
+        "bps": {
+          "pelamar": 197565,
+          "submit": 127873
+        },
+        "kemenham": {
+          "pelamar": 147639,
+          "submit": 95474
+        },
+        "kementan": {
+          "pelamar": 130244,
+          "submit": 82730
+        },
+        "kemendikdasmen": {
+          "pelamar": 102485,
+          "submit": 54735
+        },
+        "kemendiktisaintek": {
+          "pelamar": 91971,
+          "submit": 53400
+        },
+        "bpkp": {
+          "pelamar": 90068,
+          "submit": 57164
+        },
+        "bgn": {
+          "pelamar": 86876,
+          "submit": 48462
+        },
+        "ma": {
+          "pelamar": 85845,
+          "submit": 40056
+        },
+        "kemenkop": {
+          "pelamar": 66772,
+          "submit": 42508
+        },
+        "kkp": {
+          "pelamar": 64861,
+          "submit": 41142
+        },
+        "kemenkes": {
+          "pelamar": 54957,
+          "submit": 33483
+        },
+        "bpk": {
+          "pelamar": 54348,
+          "submit": 30472
+        },
+        "kemenkeu": {
+          "pelamar": 49582,
+          "submit": 30872
+        },
+        "kemenag": {
+          "pelamar": 38434,
+          "submit": 26061
+        },
+        "kemendukbangga": {
+          "pelamar": 27787,
+          "submit": 16704
+        },
+        "bssn": {
+          "pelamar": 23052,
+          "submit": 6241
+        },
+        "polri": {
+          "pelamar": 19135,
+          "submit": 9500
+        },
+        "kejaksaan": {
+          "pelamar": 11618,
+          "submit": 5814
+        },
+        "kemlu": {
+          "pelamar": 8792,
+          "submit": 4156
+        },
+        "bin": {
+          "pelamar": 7215,
+          "submit": 2171
+        }
+      }
+    },
+    {
+      "id": "2026-12-19-1230",
+      "waktuData": "2026-12-19T12:30:00+07:00",
+      "waktuLabel": "19 Desember 2026, 12.30 WIB",
+      "resmi": false,
+      "statusLabel": "Rilis BKN @bkngoidofficial (disalin dari pemberitaan)",
+      "sumber": {
+        "nama": "BKN @bkngoidofficial via PejuangASN.id",
+        "url": "https://pejuangasn.id/article/update-bkn-pelamar-cpns-20262027-tembus-252-juta-2-dari-3-sudah-submit-data-19-desember-2026"
+      },
+      "sumberLain": [
+        {
+          "nama": "Liputan6.com",
+          "url": "https://www.liputan6.com/bisnis/read/8357461/pelamar-cpns-2026-tembus-288-juta-orang-ini-daftar-instansi-terfavorit"
+        }
+      ],
+      "nasional": {
+        "pelamar": 2521247,
+        "submit": 1691797
+      },
+      "rows": {
+        "kemenhut": {
+          "pelamar": 394015,
+          "submit": 264523
+        },
+        "kemenimipas": {
+          "pelamar": 329504,
+          "submit": 221529
+        },
+        "bps": {
+          "pelamar": 231666,
+          "submit": 165962
+        },
+        "kemenkum": {
+          "pelamar": 231293,
+          "submit": 163699
+        },
+        "kemenham": {
+          "pelamar": 166232,
+          "submit": 115044
+        },
+        "kementan": {
+          "pelamar": 152017,
+          "submit": 106164
+        },
+        "kemendikdasmen": {
+          "pelamar": 118945,
+          "submit": 73090
+        },
+        "kemendiktisaintek": {
+          "pelamar": 112074,
+          "submit": 76250
+        },
+        "bpkp": {
+          "pelamar": 103308,
+          "submit": 71349
+        },
+        "bgn": {
+          "pelamar": 101889,
+          "submit": 63719
+        },
+        "ma": {
+          "pelamar": 95058,
+          "submit": 53948
+        },
+        "kemenkop": {
+          "pelamar": 76692,
+          "submit": 52714
+        },
+        "kkp": {
+          "pelamar": 75920,
+          "submit": 53150
+        },
+        "kemenkes": {
+          "pelamar": 63070,
+          "submit": 42907
+        },
+        "bpk": {
+          "pelamar": 60530,
+          "submit": 37613
+        },
+        "kemenkeu": {
+          "pelamar": 57457,
+          "submit": 39033
+        },
+        "kemenag": {
+          "pelamar": 43523,
+          "submit": 32840
+        },
+        "kemendukbangga": {
+          "pelamar": 32252,
+          "submit": 22031
+        },
+        "bssn": {
+          "pelamar": 23968,
+          "submit": 7641
+        },
+        "polri": {
+          "pelamar": 20804,
+          "submit": 11995
+        },
+        "kejaksaan": {
+          "pelamar": 13124,
+          "submit": 8096
+        },
+        "kemlu": {
+          "pelamar": 10119,
+          "submit": 5699
+        },
+        "bin": {
+          "pelamar": 7787,
+          "submit": 2801
+        }
+      }
+    },
+    {
+      "id": "2026-12-20-1230",
+      "waktuData": "2026-12-20T12:30:00+07:00",
+      "waktuLabel": "20 Desember 2026, 12.30 WIB",
+      "resmi": false,
+      "statusLabel": "Rilis BKN @bkngoidofficial (disalin dari pemberitaan)",
+      "sumber": {
+        "nama": "BKN @bkngoidofficial via Liputan6.com",
+        "url": "https://www.liputan6.com/bisnis/read/8357461/pelamar-cpns-2026-tembus-288-juta-orang-ini-daftar-instansi-terfavorit"
+      },
+      "sumberLain": [
+        {
+          "nama": "Detikcom (rincian 10 instansi terbawah)",
+          "url": "https://www.detik.com/jogja/bisnis/d-8806200/10-instansi-cpns-paling-sepi-pendaftar-update-20-desember-2026-kapan-tutup"
+        },
+        {
+          "nama": "Kompas.com",
+          "url": "https://www.kompas.com/tren/read/2026/12/20/173000165/update-bkn-20-desember-ini-10-instansi-cpns-2026-masih-sepi-peminat"
+        },
+        {
+          "nama": "Rilis BKN @bkngoidofficial",
+          "url": "https://www.instagram.com/bkngoidofficial/"
+        }
+      ],
+      "catatan": "Kemenlu: Liputan6 menulis submit 7.495, sedangkan Detikcom dan Kompas.com menulis 7.496. Dipakai 7.496 karena jumlah submit 23 instansi menjadi tepat 2.109.542, sama dengan total nasional BKN.",
+      "nasional": {
+        "pelamar": 2888265,
+        "submit": 2109542
+      },
+      "rows": {
+        "kemenhut": {
+          "pelamar": 455373,
+          "submit": 330405
+        },
+        "kemenimipas": {
+          "pelamar": 378130,
+          "submit": 274343
+        },
+        "bps": {
+          "pelamar": 268604,
+          "submit": 209796
+        },
+        "kemenkum": {
+          "pelamar": 264528,
+          "submit": 201035
+        },
+        "kemenham": {
+          "pelamar": 188281,
+          "submit": 138889
+        },
+        "kementan": {
+          "pelamar": 174791,
+          "submit": 132204
+        },
+        "kemendikdasmen": {
+          "pelamar": 136015,
+          "submit": 93067
+        },
+        "kemendiktisaintek": {
+          "pelamar": 132566,
+          "submit": 100758
+        },
+        "bpkp": {
+          "pelamar": 118819,
+          "submit": 88701
+        },
+        "bgn": {
+          "pelamar": 118317,
+          "submit": 81846
+        },
+        "ma": {
+          "pelamar": 103131,
+          "submit": 65612
+        },
+        "kkp": {
+          "pelamar": 88276,
+          "submit": 67402
+        },
+        "kemenkop": {
+          "pelamar": 87918,
+          "submit": 64862
+        },
+        "kemenkes": {
+          "pelamar": 71489,
+          "submit": 53496
+        },
+        "bpk": {
+          "pelamar": 67984,
+          "submit": 46383
+        },
+        "kemenkeu": {
+          "pelamar": 66842,
+          "submit": 49301
+        },
+        "kemenag": {
+          "pelamar": 48461,
+          "submit": 39710
+        },
+        "kemendukbangga": {
+          "pelamar": 36813,
+          "submit": 27913
+        },
+        "bssn": {
+          "pelamar": 25083,
+          "submit": 8943
+        },
+        "polri": {
+          "pelamar": 22418,
+          "submit": 13880
+        },
+        "kejaksaan": {
+          "pelamar": 14332,
+          "submit": 10102
+        },
+        "kemlu": {
+          "pelamar": 11569,
+          "submit": 7496
+        },
+        "bin": {
+          "pelamar": 8525,
+          "submit": 3398
+        }
+      }
+    }
+  ]
+}

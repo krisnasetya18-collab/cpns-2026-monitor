@@ -1,0 +1,67 @@
+{
+  "aplikasi": {
+    "nama": "CPNS 2026 Monitor",
+    "pemilik": "Krisna",
+    "deskripsi": "Pantau formasi resmi CPNS 2026 dan jumlah pelamar/submit per instansi dalam satu tempat."
+  },
+  "seleksi": {
+    "nama": "Seleksi CASN Nasional 2026 (CPNS)",
+    "tahun": 2026,
+    "dasarHukum": "Surat Kepala BKN Nomor 7758/B-KS.04.01/SD/K/2026 tanggal 24 November 2026 dan Keputusan Menteri PANRB Nomor 613 Tahun 2026",
+    "jumlahInstansi": 24,
+    "rincianInstansi": "15 kementerian dan 9 lembaga/instansi pusat",
+    "totalFormasiResmi": 154052,
+    "totalFormasiCatatan": "Angka 154.052 formasi adalah total resmi 24 instansi dari KemenPANRB/BKN. Di SSCASN, data formasi yang sudah tayang per 20 Desember 2026 berjumlah 142.954 kebutuhan dari 23 instansi. Kemenpora belum merilis rincian formasi di SSCASN (selisih 11.098).",
+    "pendaftaran": {
+      "mulai": "2026-11-27T00:00:00+07:00",
+      "selesai": "2026-12-21T23:59:00+07:00",
+      "label": "27 November 2026 – 21 Desember 2026 pukul 23.59 WIB"
+    },
+    "sumberResmi": [
+      { "nama": "SSCASN BKN — Daftar Formasi", "url": "https://sscasn.bkn.go.id/daftar-formasi" },
+      { "nama": "BKN — Instagram resmi @bkngoidofficial", "url": "https://www.instagram.com/bkngoidofficial/" },
+      { "nama": "BKN — X resmi @bkngoidofficial", "url": "https://x.com/bkngoidofficial" },
+      { "nama": "KemenPANRB", "url": "https://www.menpan.go.id/" }
+    ]
+  },
+  "jadwal": {
+    "judul": "Jadwal Seleksi Pengadaan CPNS Tahun Anggaran 2026",
+    "sumber": "Lampiran jadwal resmi BKN (27 tahap), disalin dari portal CASN BPS (casn.bps.go.id) dan SSCASN BKN",
+    "sumberUrl": "https://casn.bps.go.id/",
+    "tahapan": [
+      { "no": 1, "nama": "Pengumuman Seleksi", "mulai": "2026-11-25", "selesai": "2026-12-09", "label": "25 November s.d. 9 Desember 2026", "tahap": "Pendaftaran" },
+      { "no": 2, "nama": "Pendaftaran Seleksi", "mulai": "2026-11-27", "selesai": "2026-12-21", "label": "27 November s.d. 21 Desember 2026", "tahap": "Pendaftaran" },
+      { "no": 3, "nama": "Seleksi Administrasi", "mulai": "2026-11-27", "selesai": "2027-01-04", "label": "27 November 2026 s.d. 4 Januari 2027", "tahap": "Administrasi" },
+      { "no": 4, "nama": "Pengumuman Hasil Seleksi Administrasi", "mulai": "2027-01-05", "selesai": "2027-01-08", "label": "5 s.d. 8 Januari 2027", "tahap": "Administrasi" },
+      { "no": 5, "nama": "Masa Sanggah", "mulai": "2027-01-09", "selesai": "2027-01-11", "label": "9 s.d. 11 Januari 2027", "tahap": "Sanggah" },
+      { "no": 6, "nama": "Jawab Sanggah", "mulai": "2027-01-09", "selesai": "2027-01-13", "label": "9 s.d. 13 Januari 2027", "tahap": "Sanggah" },
+      { "no": 7, "nama": "Pengumuman Pasca Masa Sanggah", "mulai": "2027-01-14", "selesai": "2027-01-16", "label": "14 s.d. 16 Januari 2027", "tahap": "Sanggah" },
+      { "no": 8, "nama": "Pemetaan Lokasi SKD CPNS", "mulai": "2027-01-17", "selesai": "2027-01-22", "label": "17 s.d. 22 Januari 2027", "tahap": "SKD" },
+      { "no": 9, "nama": "Penjadwalan SKD CPNS", "mulai": "2027-01-23", "selesai": "2027-01-26", "label": "23 s.d. 26 Januari 2027", "tahap": "SKD" },
+      { "no": 10, "nama": "Pengumuman Daftar Peserta, Waktu dan Tempat Seleksi SKD CPNS", "mulai": "2027-01-27", "selesai": "2027-02-01", "label": "27 Januari s.d. 1 Februari 2027", "tahap": "SKD" },
+      { "no": 11, "nama": "Pelaksanaan SKD CPNS", "mulai": "2027-02-02", "selesai": "2027-02-21", "label": "2 s.d. 21 Februari 2027", "tahap": "SKD" },
+      { "no": 12, "nama": "Pengolahan Nilai SKD CPNS", "mulai": "2027-02-17", "selesai": "2027-02-28", "label": "17 s.d. 28 Februari 2027", "tahap": "SKD" },
+      { "no": 13, "nama": "Pengumuman Hasil SKD CPNS", "mulai": "2027-03-01", "selesai": "2027-03-07", "label": "1 s.d. 7 Maret 2027", "tahap": "SKD" },
+      { "no": 14, "nama": "Pemetaan Titik Lokasi SKB CPNS dengan CAT", "mulai": "2027-03-16", "selesai": "2027-03-17", "label": "16 s.d. 17 Maret 2027", "tahap": "SKB" },
+      { "no": 15, "nama": "Pemilihan Titik Lokasi SKB CPNS dengan CAT oleh Peserta", "mulai": "2027-03-18", "selesai": "2027-03-20", "label": "18 s.d. 20 Maret 2027", "tahap": "SKB" },
+      { "no": 16, "nama": "Penjadwalan SKB CPNS dengan CAT", "mulai": "2027-03-21", "selesai": "2027-03-23", "label": "21 s.d. 23 Maret 2027", "tahap": "SKB" },
+      { "no": 17, "nama": "Pengumuman Daftar Peserta, Waktu dan Tempat SKB CPNS dengan CAT", "mulai": "2027-03-24", "selesai": "2027-03-29", "label": "24 s.d. 29 Maret 2027", "tahap": "SKB" },
+      { "no": 18, "nama": "Pelaksanaan SKB CPNS", "mulai": "2027-03-30", "selesai": "2027-04-06", "label": "30 Maret s.d. 6 April 2027", "tahap": "SKB" },
+      { "no": 19, "nama": "Pelaksanaan SKB CPNS Non CAT", "mulai": "2027-04-03", "selesai": "2027-04-12", "label": "3 s.d. 12 April 2027", "tahap": "SKB" },
+      { "no": 20, "nama": "Integrasi Nilai SKD dan SKB CPNS", "mulai": "2027-04-13", "selesai": "2027-04-17", "label": "13 s.d. 17 April 2027", "tahap": "Hasil" },
+      { "no": 21, "nama": "Pengumuman Hasil CPNS", "mulai": "2027-04-15", "selesai": "2027-04-20", "label": "15 s.d. 20 April 2027", "tahap": "Hasil" },
+      { "no": 22, "nama": "Masa Sanggah Hasil Akhir", "mulai": "2027-04-21", "selesai": "2027-04-23", "label": "21 s.d. 23 April 2027", "tahap": "Hasil" },
+      { "no": 23, "nama": "Jawab Sanggah Hasil Akhir", "mulai": "2027-04-21", "selesai": "2027-04-24", "label": "21 s.d. 24 April 2027", "tahap": "Hasil" },
+      { "no": 24, "nama": "Pengolahan Seleksi Hasil Sanggah", "mulai": "2027-04-25", "selesai": "2027-04-28", "label": "25 s.d. 28 April 2027", "tahap": "Hasil" },
+      { "no": 25, "nama": "Pengumuman Pasca Masa Sanggah", "mulai": "2027-04-29", "selesai": "2027-05-02", "label": "29 April s.d. 2 Mei 2027", "tahap": "Hasil" },
+      { "no": 26, "nama": "Pengisian DRH NIP CPNS", "mulai": "2027-05-03", "selesai": "2027-05-17", "label": "3 s.d. 17 Mei 2027", "tahap": "Pengangkatan" },
+      { "no": 27, "nama": "Usul Penetapan NIP CPNS", "mulai": "2027-05-08", "selesai": "2027-05-22", "label": "8 s.d. 22 Mei 2027", "tahap": "Pengangkatan" }
+    ]
+  },
+  "catatanData": [
+    "Statistik pelamar dan submit per instansi berasal dari rilis berkala BKN (@bkngoidofficial). Rilis ini berupa infografik di Instagram/X dan tidak bisa diambil otomatis tanpa login, jadi snapshot resmi ditambahkan lewat berkas data terverifikasi.",
+    "Angka pelamar = jumlah orang yang sudah memilih formasi. Angka submit = jumlah orang yang sudah merampungkan pendaftaran.",
+    "Rincian per instansi hanya mencakup 23 instansi yang ada di infografik BKN. Kemenpora belum ada rilis statistik.",
+    "Data formasi diambil otomatis dari endpoint publik portal SSCASN BKN (api-rekrutmen.bkn.go.id) untuk event \"Seleksi CASN Nasional 2026\"."
+  ]
+}

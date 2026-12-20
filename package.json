@@ -1,0 +1,18 @@
+{
+  "name": "cpns-2026-monitor",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "CPNS 2026 Monitor — formasi resmi SSCASN dan statistik pelamar per instansi dalam satu tempat.",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 3000",
+    "sync": "node scripts/sync.mjs",
+    "sync:offline": "node scripts/sync.mjs --offline",
+    "snapshot": "node scripts/add-snapshot.mjs"
+  },
+  "devDependencies": {
+    "vite": "^6.3.5"
+  }
+}

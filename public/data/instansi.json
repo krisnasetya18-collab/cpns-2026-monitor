@@ -1,0 +1,223 @@
+[
+  {
+    "key": "kemenhut",
+    "nama": "Kementerian Kehutanan",
+    "singkat": "Kemenhut",
+    "jenis": "Kementerian",
+    "portal": "https://casn.kehutanan.go.id",
+    "portalNama": "Portal CASN Kemenhut",
+    "aliases": ["Kementerian Kehutanan"]
+  },
+  {
+    "key": "kemenimipas",
+    "nama": "Kementerian Imigrasi dan Pemasyarakatan",
+    "singkat": "Kemenimipas",
+    "jenis": "Kementerian",
+    "portal": "https://kemenimipas.go.id",
+    "portalNama": "Situs Kemenimipas",
+    "aliases": ["Kementerian Imigrasi dan Pemasyarakatan"]
+  },
+  {
+    "key": "bps",
+    "nama": "Badan Pusat Statistik",
+    "singkat": "BPS",
+    "jenis": "Lembaga",
+    "portal": "https://casn.bps.go.id",
+    "portalNama": "Portal CASN BPS",
+    "aliases": ["Badan Pusat Statistik"]
+  },
+  {
+    "key": "kemenkum",
+    "nama": "Kementerian Hukum",
+    "singkat": "Kemenkum",
+    "jenis": "Kementerian",
+    "portal": "https://casn.kemenkum.go.id",
+    "portalNama": "Portal CASN Kemenkum",
+    "aliases": ["Kementerian Hukum"]
+  },
+  {
+    "key": "kemenham",
+    "nama": "Kementerian Hak Asasi Manusia",
+    "singkat": "KemenHAM",
+    "jenis": "Kementerian",
+    "portal": "https://kemenham.go.id",
+    "portalNama": "Situs KemenHAM",
+    "aliases": ["Kementerian Hak Asasi Manusia"]
+  },
+  {
+    "key": "kementan",
+    "nama": "Kementerian Pertanian",
+    "singkat": "Kementan",
+    "jenis": "Kementerian",
+    "portal": "https://casn.pertanian.go.id",
+    "portalNama": "Portal CASN Kementan",
+    "aliases": ["Kementerian Pertanian"],
+    "statistikUrl": "https://casn.pertanian.go.id/2026/pengumuman/informasi-statistik-pelamarcpns-kementerian-pertanian-tahun-2026"
+  },
+  {
+    "key": "kemendikdasmen",
+    "nama": "Kementerian Pendidikan Dasar dan Menengah",
+    "singkat": "Kemendikdasmen",
+    "jenis": "Kementerian",
+    "portal": "https://casn.kemendikdasmen.go.id",
+    "portalNama": "Portal CASN Kemendikdasmen",
+    "aliases": ["Kementerian Pendidikan Dasar dan Menengah"]
+  },
+  {
+    "key": "kemendiktisaintek",
+    "nama": "Kementerian Pendidikan Tinggi, Sains, dan Teknologi",
+    "singkat": "Kemdiktisaintek",
+    "jenis": "Kementerian",
+    "portal": "https://osdm.kemdiktisaintek.go.id",
+    "portalNama": "Portal OSDM Kemdiktisaintek",
+    "aliases": ["Kementerian Pendidikan Tinggi, Sains, dan Teknologi"]
+  },
+  {
+    "key": "bpkp",
+    "nama": "Badan Pengawasan Keuangan dan Pembangunan",
+    "singkat": "BPKP",
+    "jenis": "Lembaga",
+    "portal": "https://pusdiklatwas.bpkp.go.id",
+    "portalNama": "Portal BPKP",
+    "aliases": ["Badan Pengawasan Keuangan dan Pembangunan"]
+  },
+  {
+    "key": "bgn",
+    "nama": "Badan Gizi Nasional",
+    "singkat": "BGN",
+    "jenis": "Lembaga",
+    "portal": "https://bgn.go.id",
+    "portalNama": "Situs BGN",
+    "aliases": ["Badan Gizi Nasional"]
+  },
+  {
+    "key": "ma",
+    "nama": "Mahkamah Agung RI",
+    "singkat": "Mahkamah Agung",
+    "jenis": "Lembaga",
+    "portal": "https://rekrutmen.mahkamahagung.go.id/cpns2026",
+    "portalNama": "Rekrutmen CPNS Mahkamah Agung 2026",
+    "aliases": ["Mahkamah Agung RI", "Mahkamah Agung"]
+  },
+  {
+    "key": "kkp",
+    "nama": "Kementerian Kelautan dan Perikanan",
+    "singkat": "KKP",
+    "jenis": "Kementerian",
+    "portal": "https://sdmao.kkp.go.id/article/pengumuman",
+    "portalNama": "Pengumuman CASN KKP",
+    "aliases": ["Kementerian Kelautan dan Perikanan"]
+  },
+  {
+    "key": "kemenkop",
+    "nama": "Kementerian Koperasi",
+    "singkat": "Kemenkop",
+    "jenis": "Kementerian",
+    "portal": "https://pengumuman-cpns2026.kop.go.id",
+    "portalNama": "Pengumuman CPNS 2026 Kemenkop",
+    "aliases": ["Kementerian Koperasi"]
+  },
+  {
+    "key": "kemenkes",
+    "nama": "Kementerian Kesehatan",
+    "singkat": "Kemenkes",
+    "jenis": "Kementerian",
+    "portal": "https://casn.kemkes.go.id",
+    "portalNama": "Portal CASN Kemenkes",
+    "aliases": ["Kementerian Kesehatan"]
+  },
+  {
+    "key": "bpk",
+    "nama": "Badan Pemeriksa Keuangan",
+    "singkat": "BPK",
+    "jenis": "Lembaga",
+    "portal": "https://rekrutmen-asn.bpk.go.id",
+    "portalNama": "Rekrutmen ASN BPK",
+    "aliases": ["Badan Pemeriksa Keuangan"]
+  },
+  {
+    "key": "kemenkeu",
+    "nama": "Kementerian Keuangan",
+    "singkat": "Kemenkeu",
+    "jenis": "Kementerian",
+    "portal": "https://rekrutmen.kemenkeu.go.id",
+    "portalNama": "Rekrutmen Kemenkeu",
+    "aliases": ["Kementerian Keuangan"]
+  },
+  {
+    "key": "kemenag",
+    "nama": "Kementerian Agama",
+    "singkat": "Kemenag",
+    "jenis": "Kementerian",
+    "portal": "https://casn.kemenag.go.id",
+    "portalNama": "Portal CASN Kemenag",
+    "aliases": ["Kementerian Agama"]
+  },
+  {
+    "key": "kemendukbangga",
+    "nama": "Kementerian Kependudukan dan Pembangunan Keluarga/BKKBN",
+    "singkat": "Kemendukbangga",
+    "jenis": "Kementerian",
+    "portal": "https://kemendukbangga.go.id",
+    "portalNama": "Situs Kemendukbangga",
+    "aliases": [
+      "Kementerian Kependudukan dan Pembangunan Keluarga/BKKBN",
+      "Kementerian Kependudukan Dan Pembangunan Keluarga/Badan Kependudukan Dan Keluarga Berencana Nasional",
+      "Kementerian Kependudukan dan Pembangunan Keluarga"
+    ]
+  },
+  {
+    "key": "bssn",
+    "nama": "Badan Siber dan Sandi Negara",
+    "singkat": "BSSN",
+    "jenis": "Lembaga",
+    "portal": "https://bssn.go.id",
+    "portalNama": "Situs BSSN",
+    "aliases": ["Badan Siber dan Sandi Negara"]
+  },
+  {
+    "key": "polri",
+    "nama": "Kepolisian Negara Republik Indonesia",
+    "singkat": "Polri",
+    "jenis": "Lembaga",
+    "portal": "https://penerimaan.polri.go.id",
+    "portalNama": "Penerimaan Polri",
+    "aliases": ["Kepolisian Negara", "Kepolisian Negara Republik Indonesia"]
+  },
+  {
+    "key": "kejaksaan",
+    "nama": "Kejaksaan Republik Indonesia",
+    "singkat": "Kejaksaan",
+    "jenis": "Lembaga",
+    "portal": "https://rekrutmen.kejaksaan.go.id",
+    "portalNama": "Rekrutmen Kejaksaan",
+    "aliases": ["Kejaksaan Republik Indonesia", "Kejaksaan Agung"]
+  },
+  {
+    "key": "kemlu",
+    "nama": "Kementerian Luar Negeri",
+    "singkat": "Kemlu",
+    "jenis": "Kementerian",
+    "portal": "https://e-casn.kemlu.go.id",
+    "portalNama": "e-CASN Kemlu",
+    "aliases": ["Kementerian Luar Negeri"]
+  },
+  {
+    "key": "bin",
+    "nama": "Badan Intelijen Negara",
+    "singkat": "BIN",
+    "jenis": "Lembaga",
+    "portal": "https://www.instagram.com/officialbin_ri",
+    "portalNama": "Instagram resmi BIN",
+    "aliases": ["Badan Intelijen Negara"]
+  },
+  {
+    "key": "kemenpora",
+    "nama": "Kementerian Pemuda dan Olahraga",
+    "singkat": "Kemenpora",
+    "jenis": "Kementerian",
+    "portal": "https://kemenpora.go.id/pengumuman",
+    "portalNama": "Pengumuman Kemenpora",
+    "aliases": ["Kementerian Pemuda dan Olahraga"]
+  }
+]
