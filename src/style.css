@@ -179,6 +179,21 @@ input::placeholder { color: #8b95a6; }
 .btn.ghost { background: transparent; border-color: transparent; color: var(--ink2); justify-self: start; }
 .btn.ghost:hover { background: var(--raised); }
 .btn.sm { min-height: 32px; padding: 4px 12px; font-size: 13px; }
+.btn svg { width: 16px; height: 16px; flex: none; }
+.btn.icon-btn { padding: 8px; min-width: 40px; }
+.btn.icon-btn.sm { min-width: 32px; padding: 4px 8px; }
+.search-field { position: relative; }
+.search-field .si { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--muted); pointer-events: none; display: flex; }
+.search-field .si svg { width: 16px; height: 16px; }
+.search-field input { padding-left: 36px; }
+.search-row { display: flex; gap: 8px; align-items: center; }
+.search-row .btn { min-height: 44px; }
+.search-row .btn.primary { padding-inline: 20px; }
+.search-load { display: flex; align-items: center; gap: 12px; }
+.spinner { width: 22px; height: 22px; flex: none; border-radius: 50%; border: 2.5px solid var(--line-strong); border-top-color: var(--navy); animation: spin 0.7s linear infinite; }
+.btn .spinner { width: 16px; height: 16px; border-width: 2px; border-color: rgba(20, 49, 94, 0.25); border-top-color: var(--navy); }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spinner { animation-duration: 1.6s; } }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* ---------- Tabel instansi ---------- */
