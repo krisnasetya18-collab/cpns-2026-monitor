@@ -1,5 +1,5 @@
 /* Service worker CPNS 2026 Monitor: app shell + data terakhir untuk mode offline. */
-const VERSION = 'cpns2026-v6';
+const VERSION = 'cpns2026-v7';
 const SHELL_CACHE = `${VERSION}-shell`;
 const DATA_CACHE = `${VERSION}-data`;
 // Semua path relatif terhadap lokasi service worker, jadi jalan di root maupun subfolder (GitHub Pages).

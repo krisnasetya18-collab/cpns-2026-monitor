@@ -277,6 +277,9 @@ input::placeholder { color: #8b95a6; }
 .fcard .inst { font-size: 12.5px; color: var(--navy-2); font-weight: 500; margin-top: 2px; }
 .fcard .line { font-size: 12.5px; color: var(--ink2); margin-top: 4px; overflow-wrap: anywhere; }
 .fcard .line b { color: var(--muted); font-weight: 500; }
+.pelamar-stats { margin-bottom: 12px; }
+.pelamar-stats .stat { padding: 10px 12px; }
+.pelamar-stats .value { font-size: 20px; }
 .pager { display: flex; gap: 4px; align-items: center; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
 .pager button { min-width: 36px; min-height: 36px; border-radius: 8px; border: 1px solid var(--line-strong); background: var(--surface); color: var(--ink); font-weight: 500; font-size: 13px; cursor: pointer; padding: 0 8px; transition: background-color 150ms var(--ease), border-color 150ms var(--ease); }
 .pager button:hover:not(:disabled) { background: var(--raised); }

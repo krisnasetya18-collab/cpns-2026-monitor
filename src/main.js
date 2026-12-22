@@ -81,6 +81,13 @@ const insNama = (key) => byKey.get(key)?.nama || key;
 const insSingkat = (key) => byKey.get(key)?.singkat || key;
 const statOf = (key) => D.applicants?.rows.find((r) => r.key === key);
 const formasiOf = (key) => D.ringkas?.perInstansi?.[key] || null;
+// BKN hanya merilis pelamar per instansi (bukan per jabatan). Estimasi per formasi:
+// pelamar instansi ÷ total kursi instansi × kebutuhan formasi ini (rata-rata, bukan angka resmi).
+function estPelamar(r) {
+  const stat = statOf(r.instansi), fm = formasiOf(r.instansi);
+  if (!stat?.adaData || !fm || !(fm.kebutuhan > 0) || !(r.jumlah > 0)) return null;
+  return { est: (stat.pelamar / fm.kebutuhan) * r.jumlah, stat, formasi: fm };
+}
 // Logo instansi dari public/logos/<key>.png (kosong jika berkas belum ada).
 const logoImg = (key, cls = '') => `<img class="logo${cls ? ' ' + cls : ''}" src="${BASE}logos/${esc(key)}.png" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()">`;
 
@@ -641,20 +648,41 @@ function formasiResultsHtml() {
     html += `<div class="notice warn" style="margin-bottom:10px"><strong>Belum ada rilis.</strong> SSCASN BKN belum memuat rincian formasi Kemenpora. Kemenpora termasuk 24 instansi CPNS 2026, tetapi formasinya belum tayang.</div>`;
   }
   html += `<p class="small muted" id="formasi-count" style="margin:0 0 10px" role="status">${total === 0 ? 'Tidak ada formasi yang cocok.' : `Menampilkan <strong style="color:var(--text)">${fmt(start + 1)}–${fmt(start + slice.length)}</strong> dari <strong style="color:var(--text)">${fmt(total)}</strong> formasi · <strong style="color:var(--text)">${fmt(kebutuhan)}</strong> kebutuhan`}</p>`;
+  if (f.instansi && formasiOf(f.instansi)) {
+    const st = statOf(f.instansi), fm = formasiOf(f.instansi), nm = insNama(f.instansi);
+    if (st?.adaData) {
+      const rasio = ratioOf(st.pelamar, fm.kebutuhan);
+      html += `<div class="stats pelamar-stats">
+        <div class="stat hl"><div class="label">Pelamar ${esc(insSingkat(f.instansi))}</div><div class="value accent">${fmt(st.pelamar)}</div><div class="sub">rilis BKN ${esc(D.applicants.waktuLabel)}</div></div>
+        <div class="stat"><div class="label">Sudah submit</div><div class="value">${fmt(st.submit)}</div><div class="sub">${fmtPct(st.persenSubmit)} dari pelamar</div></div>
+        <div class="stat"><div class="label">Pelamar per kursi</div><div class="value">${fmtRatio(rasio)}</div><div class="sub">${fmt(fm.kebutuhan)} kursi ${esc(insSingkat(f.instansi))}</div></div>
+        <div class="stat"><div class="label">Per jabatan</div><div class="value" style="font-size:15px">Belum ada rilis</div><div class="sub">angka di kartu = estimasi</div></div>
+      </div>`;
+    } else {
+      html += `<div class="notice warn"><strong>Pelamar ${esc(nm)}: belum ada rilis.</strong> BKN belum merilis statistik pelamar instansi ini.</div>`;
+    }
+  } else if (total > 0) {
+    html += `<p class="small muted" style="margin:0 0 10px">Pelamar resmi BKN hanya per instansi. Angka pelamar di tiap kartu = estimasi rata-rata; pilih instansi untuk lihat angka resminya.</p>`;
+  }
   if (total === 0) {
     html += `<div class="card"><div class="notice">Coba longgarkan filter atau <button class="btn sm" type="button" data-action="reset-formasi">reset filter</button>.</div></div>`;
     return html;
   }
-  html += `<div class="formasi-list">${slice.map((r) => `
+  const estTitle = 'Estimasi rata-rata: pelamar instansi dibagi rata ke semua kursi instansi, lalu dikali kebutuhan formasi ini. BKN belum merilis pelamar per jabatan.';
+  html += `<div class="formasi-list">${slice.map((r) => {
+    const pe = estPelamar(r);
+    return `
     <button class="fcard" type="button" data-action="open-formasi" data-id="${esc(r.id)}">
       <div class="top">
         <span class="jt">${esc(r.jabatan)}</span>
         <span class="pill accent">${fmt(r.jumlah)} formasi</span>
       </div>
       <div class="inst">${esc(insNama(r.instansi))}</div>
+      <div class="line" title="${estTitle}"><b>Pelamar:</b> ${pe ? `≈ <strong style="color:var(--ink)">${fmt(Math.max(1, Math.round(pe.est)))}</strong> orang <span class="muted">(estimasi)</span>` : '<span class="muted">belum ada rilis</span>'}</div>
       <div class="line"><b>Jenjang:</b> ${esc(r.jenjang || '—')} · <b>Jenis:</b> ${esc(r.jenisFormasi || '—')}</div>
       <div class="line"><b>Lokasi:</b> ${esc(r.lokasi || '—')}${r.provinsi ? ` · <b>Provinsi:</b> ${esc(r.provinsi)}` : ''}</div>
-    </button>`).join('')}</div>`;
+    </button>`;
+  }).join('')}</div>`;
 
   html += `<div class="pager">
     <button type="button" data-action="page" data-page="${f.page - 1}" ${f.page <= 1 ? 'disabled' : ''} aria-label="Halaman sebelumnya">‹</button>
@@ -697,6 +725,10 @@ function openFormasiModal(id) {
   S.modalId = id;
   const syarat = (r.syarat || []).map((i) => D.formasi.syaratKamus?.[i]).filter(Boolean);
   const dl = (dt, dd) => `<div><div class="dt">${dt}</div><div class="dd">${dd}</div></div>`;
+  const pe = estPelamar(r);
+  const pelamarDd = pe
+    ? `<strong>Belum ada rilis resmi.</strong> BKN belum merilis pelamar per jabatan.<br><span class="small muted">Estimasi ≈ ${fmt(Math.max(1, Math.round(pe.est)))} pelamar (pelamar instansi dibagi rata ke ${fmt(pe.formasi.kebutuhan)} kursi ${esc(insSingkat(r.instansi))}).</span><br><span class="small">Pelamar instansi (BKN ${esc(D.applicants.waktuLabel)}): ${fmt(pe.stat.pelamar)} · submit ${fmt(pe.stat.submit)}</span>`
+    : '<span class="muted">Belum ada rilis. BKN belum merilis statistik pelamar untuk instansi ini.</span>';
   const gaji = (r.gajiMin || r.gajiMax) ? `${fmtRp(r.gajiMin)} – ${fmtRp(r.gajiMax)} <span class="muted">/ bulan (estimasi)</span>` : '—';
   const usia = (r.usiaMin != null || r.usiaMax != null) ? `${r.usiaMin ?? '—'}–${r.usiaMax ?? '—'} tahun` : '—';
   const backdrop = document.createElement('div');
@@ -715,6 +747,7 @@ function openFormasiModal(id) {
       <div class="dl">
         ${dl('Kode jabatan', esc(r.kode || '—'))}
         ${dl('Jumlah kebutuhan', `<strong>${fmt(r.jumlah)}</strong> orang`)}
+        ${dl('Pelamar formasi ini', pelamarDd)}
         ${dl('Jenis formasi', esc(r.jenisFormasi || '—'))}
         ${dl('Jenjang / kualifikasi pendidikan', esc(r.jenjang || '—'))}
         ${dl('Program studi / pendidikan', esc(r.pendidikan || '—'))}
