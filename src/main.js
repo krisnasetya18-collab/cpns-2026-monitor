@@ -171,7 +171,7 @@ function viewRingkasan() {
   </section>
 
   <div class="notice">
-    <strong>Pelamar: rilis BKN ${esc(a.waktuLabel)}</strong> (${a.jumlahInstansiBerdata} instansi) · disalin dari <a href="${esc(a.sumber.url)}" target="_blank" rel="noopener">${esc(a.sumber.nama)} ↗</a> · Kemenpora belum ada rilis.${a.catatan ? ` ${esc(a.catatan)}` : ''}
+    <strong>Pelamar: rilis BKN ${esc(a.waktuLabel)}</strong> (${a.jumlahInstansiBerdata} instansi) · disalin dari <a href="${esc(a.sumber.url)}" target="_blank" rel="noopener">${esc(a.sumber.nama)} ↗</a> · Kemenpora belum ada rilis.
   </div>
 
   <div class="cols">
@@ -217,6 +217,7 @@ function viewRingkasan() {
       <summary>Catatan data &amp; sumber</summary>
       <ul class="source-list" style="margin-top:8px">
         ${D.profil.catatanData.map((c) => `<li>${esc(c)}</li>`).join('')}
+        ${a.catatan ? `<li>Catatan: ${esc(a.catatan)}</li>` : ''}
       </ul>
       <ul class="source-list" style="margin-top:8px">
         ${D.profil.seleksi.sumberResmi.map((s) => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.nama)} ↗</a></li>`).join('')}
