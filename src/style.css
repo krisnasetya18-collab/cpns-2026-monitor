@@ -202,8 +202,11 @@ input::placeholder { color: #8b95a6; }
 .trow { display: grid; grid-template-columns: 1fr; gap: 8px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; color: var(--ink); text-decoration: none; transition: border-color 150ms var(--ease), background-color 150ms var(--ease); }
 .trow:hover { border-color: var(--line-strong); background: #fbfcfd; text-decoration: none; }
 .trow .main-col { min-width: 0; }
-.trow .name { display: block; font-weight: 600; font-size: 14.5px; line-height: 1.3; }
-.trow .rank { color: var(--muted); font-size: 12px; font-weight: 500; margin-right: 8px; font-variant-numeric: tabular-nums; }
+.trow .name { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 14.5px; line-height: 1.3; }
+.trow .name .nm { min-width: 0; overflow-wrap: anywhere; }
+.trow .rank { color: var(--muted); font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; flex: none; }
+.logo { width: 28px; height: 28px; object-fit: contain; flex: none; border-radius: 6px; background: #fff; border: 1px solid var(--line); padding: 2px; }
+.logo.lg { width: 48px; height: 48px; border-radius: 10px; padding: 4px; }
 .trow .meta { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
 .trow .cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .cell { min-width: 0; }
@@ -230,7 +233,8 @@ input::placeholder { color: #8b95a6; }
 /* ---------- Detail ---------- */
 .back { display: inline-block; font-size: 13px; color: var(--ink2); margin-bottom: 12px; }
 .detail-top { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
-.detail-title { font-size: 24px; line-height: 1.2; margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+.detail-title { font-size: 24px; line-height: 1.2; margin: 0; font-weight: 600; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.detail-title > span { min-width: 0; overflow-wrap: anywhere; }
 .legend { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--ink2); margin: 4px 0 4px; }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
 .chart { width: 100%; height: auto; display: block; }

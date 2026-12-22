@@ -27,6 +27,8 @@ Jadwal: pendaftaran diperpanjang 6 hari menjadi **27 November – 27 Desember 20
 
 Penjelajah formasi punya filter instansi, **jurusan / program studi**, jenjang, provinsi, jenis formasi, lokasi, dan nama jabatan. Filter jurusan mencocokkan kata kunci dengan daftar program studi di tiap formasi (contoh: `akuntansi`, `manajemen informatika`).
 
+Menu **Instansi** menampilkan logo resmi tiap instansi (`public/logos/<key>.png`, diambil dari thumbnail Wikimedia Commons pada halaman Wikipedia Indonesia instansi terkait) di daftar dan halaman detail. Kalau berkas logo belum ada, gambar otomatis disembunyikan dan hanya nama instansi yang tampil.
+
 Pencarian formasi memakai tombol **Cari formasi** (atau Enter di kolom teks). Saat tombol ditekan, area hasil menampilkan status "Mencari formasi…" sebentar sebelum hasil muncul. Tombol reset filter berupa ikon. Teks antarmuka di semua menu dibuat ringkas; tombol yang maknanya sudah jelas memakai ikon (pasang app, statistik instansi, detail instansi, buka portal).
 
 ## Perintah

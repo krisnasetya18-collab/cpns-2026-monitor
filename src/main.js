@@ -81,6 +81,8 @@ const insNama = (key) => byKey.get(key)?.nama || key;
 const insSingkat = (key) => byKey.get(key)?.singkat || key;
 const statOf = (key) => D.applicants?.rows.find((r) => r.key === key);
 const formasiOf = (key) => D.ringkas?.perInstansi?.[key] || null;
+// Logo instansi dari public/logos/<key>.png (kosong jika berkas belum ada).
+const logoImg = (key, cls = '') => `<img class="logo${cls ? ' ' + cls : ''}" src="${BASE}logos/${esc(key)}.png" alt="" width="24" height="24" loading="lazy" decoding="async" onerror="this.remove()">`;
 
 function sortedInstansi() {
   const q = norm(S.instQuery);
@@ -309,7 +311,7 @@ function instansiListHtml() {
         const ins = x.ins;
         const cat = ratioCat(x.rasio);
         const ratioBar = x.rasio == null ? '' : `<span class="ratio-bar cat-${cat}" title="Rasio pelamar per kursi ${fmtRatio(x.rasio)} · ${RATIO_LABEL[cat]}" aria-hidden="true"><i style="width:${Math.max(4, Math.min(100, (x.rasio / maxRasio) * 100)).toFixed(1)}%"></i></span>`;
-        const head = `<div class="main-col"><span class="name"><span class="rank">${String(i + 1).padStart(2, '0')}</span>${esc(ins.nama)}</span><span class="meta">${esc(ins.jenis)} · ${esc(ins.singkat)}</span>${ratioBar}</div>`;
+        const head = `<div class="main-col"><span class="name">${logoImg(ins.key)}<span class="rank">${String(i + 1).padStart(2, '0')}</span><span class="nm">${esc(ins.nama)}</span></span><span class="meta">${esc(ins.jenis)} · ${esc(ins.singkat)}</span>${ratioBar}</div>`;
         if (!x.stat?.adaData) {
           return `<a class="trow nodata" href="#/instansi/${ins.key}" role="row">${head}
             <div class="cells"><span class="pill warn">Belum ada rilis</span></div></a>`;
@@ -356,7 +358,7 @@ function viewInstansiDetail(key) {
         <span class="pill">${esc(ins.jenis)}</span>
         ${f ? `<span class="pill green">Formasi tayang</span>` : `<span class="pill warn">Formasi belum ada</span>`}
       </div>
-      <h1 class="detail-title">${esc(ins.nama)}</h1>
+      <h1 class="detail-title">${logoImg(ins.key, 'lg')}<span>${esc(ins.nama)}</span></h1>
       ${latest && f ? (() => {
         const rasio = ratioOf(latest.pelamar, f.kebutuhan);
         const cat = ratioCat(rasio);
