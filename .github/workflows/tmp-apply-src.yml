@@ -1,0 +1,32 @@
+name: tmp-apply-src
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify
+        run: |
+          set -euo pipefail
+          base="https://cpns-2026-monitor-jupcmr-preview.freebuff.site/sync-tmp"
+          curl -fsSL "$base/main.js" -o src/main.js
+          curl -fsSL "$base/style.css" -o src/style.css
+          curl -fsSL "$base/sw.js" -o public/sw.js
+          curl -fsSL "$base/README.md" -o README.md
+          sha256sum -c <<'EOF'
+          6f6daa843368e98a704e32e651bc07e4459dcd9420a317a8e3c1b0988498c82d  src/main.js
+          a1f986ec0b3855a66653bd4fb0b5f976b3e76f03c819942e08aee60338a9704e  src/style.css
+          54a9aee0c3b4da6feb2c19766a2b38009a137651a492af1613bcf46049807121  public/sw.js
+          1a0217e3dd255b53ed30edd5c115fa1ebfb553538270ccb9745d8b6515bc2ecd  README.md
+          EOF
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/main.js src/style.css public/sw.js README.md
+          if git diff --cached --quiet; then echo "no change"; else git commit -m "Formasi: tombol cari dengan loading, teks ringkas + ikon"; git push; fi
