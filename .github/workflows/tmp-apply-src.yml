@@ -1,0 +1,32 @@
+name: tmp-apply-src
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Download and verify
+        run: |
+          set -euo pipefail
+          base="https://cpns-2026-monitor-jupcmr-preview.freebuff.site/sync-tmp"
+          curl -fsSL "$base/main.js" -o src/main.js
+          curl -fsSL "$base/style.css" -o src/style.css
+          curl -fsSL "$base/sw.js" -o public/sw.js
+          curl -fsSL "$base/README.md" -o README.md
+          sha256sum -c <<'EOF'
+          4e68ba4e9851a8d9b1eb888e414363d20191b320893d66eb42625b1702c8d26c  src/main.js
+          944cdf10f937184dec961b1d001cf69c2efbce5989a2c3a5dda49c216b83792f  src/style.css
+          42765a0b81ded23a2f3908ee2002b2c134b5d2f9dbf1777f6bc4aec13a9f8168  public/sw.js
+          9350b01a6b548d70487949e8aff2ee02af7462a05c36b5543b41298e5337e99a  README.md
+          EOF
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/main.js src/style.css public/sw.js README.md
+          if git diff --cached --quiet; then echo "no change"; else git commit -m "Formasi: tampilkan pelamar instansi dan estimasi pelamar per formasi"; git push; fi
