@@ -7,15 +7,16 @@
   "seleksi": {
     "nama": "Seleksi CASN Nasional 2026 (CPNS)",
     "tahun": 2026,
-    "dasarHukum": "Surat Kepala BKN Nomor 7758/B-KS.04.01/SD/K/2026 tanggal 24 November 2026 dan Keputusan Menteri PANRB Nomor 613 Tahun 2026",
+    "dasarHukum": "Surat Kepala BKN Nomor 7758/B-KS.04.01/SD/K/2026 tanggal 24 November 2026, Surat Kepala BKN Nomor 9002/B-KS.04.01/SD/K/2026 tanggal 21 Desember 2026 tentang Penyesuaian Jadwal Seleksi Pengadaan CPNS Tahun Anggaran 2026, dan Keputusan Menteri PANRB Nomor 613 Tahun 2026",
     "jumlahInstansi": 24,
     "rincianInstansi": "15 kementerian dan 9 lembaga/instansi pusat",
     "totalFormasiResmi": 154052,
     "totalFormasiCatatan": "Angka 154.052 formasi adalah total resmi 24 instansi dari KemenPANRB/BKN. Di SSCASN, data formasi yang sudah tayang per 20 Desember 2026 berjumlah 142.954 kebutuhan dari 23 instansi. Kemenpora belum merilis rincian formasi di SSCASN (selisih 11.098).",
     "pendaftaran": {
       "mulai": "2026-11-27T00:00:00+07:00",
-      "selesai": "2026-12-21T23:59:00+07:00",
-      "label": "27 November 2026 – 21 Desember 2026 pukul 23.59 WIB"
+      "selesai": "2026-12-27T23:59:00+07:00",
+      "label": "27 November 2026 – 27 Desember 2026 pukul 23.59 WIB",
+      "catatan": "Diperpanjang 6 hari dari semula 21 Desember 2026 sesuai Surat Kepala BKN Nomor 9002/B-KS.04.01/SD/K/2026 tanggal 21 Desember 2026. Tahap lain tidak berubah."
     },
     "sumberResmi": [
       { "nama": "SSCASN BKN — Daftar Formasi", "url": "https://sscasn.bkn.go.id/daftar-formasi" },
@@ -28,9 +29,10 @@
     "judul": "Jadwal Seleksi Pengadaan CPNS Tahun Anggaran 2026",
     "sumber": "Lampiran jadwal resmi BKN (27 tahap), disalin dari portal CASN BPS (casn.bps.go.id) dan SSCASN BKN",
     "sumberUrl": "https://casn.bps.go.id/",
+    "catatan": "Pendaftaran diperpanjang 6 hari, dari semula berakhir 21 Desember 2026 menjadi 27 Desember 2026 pukul 23.59 WIB (Surat Kepala BKN Nomor 9002/B-KS.04.01/SD/K/2026 tanggal 21 Desember 2026). Tahap seleksi administrasi dan seterusnya tidak berubah.",
     "tahapan": [
       { "no": 1, "nama": "Pengumuman Seleksi", "mulai": "2026-11-25", "selesai": "2026-12-09", "label": "25 November s.d. 9 Desember 2026", "tahap": "Pendaftaran" },
-      { "no": 2, "nama": "Pendaftaran Seleksi", "mulai": "2026-11-27", "selesai": "2026-12-21", "label": "27 November s.d. 21 Desember 2026", "tahap": "Pendaftaran" },
+      { "no": 2, "nama": "Pendaftaran Seleksi", "mulai": "2026-11-27", "selesai": "2026-12-27", "label": "27 November s.d. 27 Desember 2026", "tahap": "Pendaftaran" },
       { "no": 3, "nama": "Seleksi Administrasi", "mulai": "2026-11-27", "selesai": "2027-01-04", "label": "27 November 2026 s.d. 4 Januari 2027", "tahap": "Administrasi" },
       { "no": 4, "nama": "Pengumuman Hasil Seleksi Administrasi", "mulai": "2027-01-05", "selesai": "2027-01-08", "label": "5 s.d. 8 Januari 2027", "tahap": "Administrasi" },
       { "no": 5, "nama": "Masa Sanggah", "mulai": "2027-01-09", "selesai": "2027-01-11", "label": "9 s.d. 11 Januari 2027", "tahap": "Sanggah" },

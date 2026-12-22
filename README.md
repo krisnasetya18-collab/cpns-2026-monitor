@@ -21,7 +21,11 @@ Semua data ada di `public/data/` dan dibaca langsung oleh situs (tidak ada backe
 | `history.json` | Riwayat snapshot untuk grafik tren | Otomatis dari berkas rilis |
 | `instansi.json`, `profil.json` | Daftar 24 instansi, portal resmi, jadwal 27 tahap, catatan sumber | Manual |
 
-Data formasi yang tayang di SSCASN per 20 Desember 2026: **142.954 kebutuhan, 23 instansi**. Total resmi nasional 24 instansi: **154.052 formasi**. Kemenpora belum merilis formasi di SSCASN (selisih 11.098) dan belum ada di infografik statistik pelamar BKN.
+Data formasi yang tayang di SSCASN per 20 Desember 2026: **142.954 kebutuhan, 23 instansi** (28.683 baris). Total resmi nasional 24 instansi: **154.052 formasi**. Kemenpora belum merilis formasi di SSCASN (selisih 11.098) dan belum ada di infografik statistik pelamar BKN.
+
+Jadwal: pendaftaran diperpanjang 6 hari menjadi **27 November – 27 Desember 2026 pukul 23.59 WIB** (Surat Kepala BKN Nomor 9002/B-KS.04.01/SD/K/2026 tanggal 21 Desember 2026). Tahap lain tidak berubah.
+
+Penjelajah formasi punya filter instansi, **jurusan / program studi**, jenjang, provinsi, jenis formasi, lokasi, dan nama jabatan. Filter jurusan mencocokkan kata kunci dengan daftar program studi di tiap formasi (contoh: `akuntansi`, `manajemen informatika`).
 
 ## Perintah
 
@@ -67,7 +71,7 @@ Workflow `.github/workflows/sync-data.yml` di repo GitHub menjalankan semuanya d
 
 1. Dipicu tiap 20 menit (cron), tiap push ke `main`, atau manual lewat tab **Actions → Sinkronisasi data & deploy CPNS 2026 → Run workflow**.
 2. Mengambil data formasi terbaru dari endpoint publik SSCASN BKN, lalu membangun ulang statistik dari `public/data/releases/applicants-releases.json`.
-3. Kalau ada perubahan data, workflow melakukan commit ke repo (hanya berkas kecil: `formasi-ringkas.json`, `applicants.json`, `history.json`, `applicants-releases.json`). `generatedAt` dipertahankan kalau isi sama, jadi tidak ada commit kosong. `formasi.json` (22 MB) tidak di-commit ulang tiap run; berkas itu dibuat ulang saat build (versi di repo hanya cadangan).
+3. Kalau ada perubahan data, workflow melakukan commit ke repo (hanya berkas kecil: `formasi-ringkas.json`, `applicants.json`, `history.json`, `applicants-releases.json`). `generatedAt` dipertahankan kalau isi data sama, jadi tidak ada commit kosong. Artinya "data terakhir berubah" bisa tetap di tanggal lama meskipun workflow tetap jalan tiap 20 menit; situs menampilkan "dicek otomatis" dari waktu build untuk membedakannya. `formasi.json` (22 MB) tidak di-commit ulang tiap run; berkas itu dibuat ulang saat build (versi di repo hanya cadangan).
 4. Build situs lalu deploy ke GitHub Pages. Situs di `https://krisnasetya18-collab.github.io/cpns-2026-monitor/` terbarui otomatis dalam ±1–2 menit setelah tiap run, tanpa langkah manual.
 
 Catatan penting:

@@ -24,6 +24,10 @@ function fmtWaktu(iso) {
     return new Intl.DateTimeFormat('id-ID', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jakarta' }).format(new Date(iso)) + ' WIB';
   } catch { return String(iso ?? '—'); }
 }
+// Waktu build (diisi saat build oleh Vite) = kapan data terakhir dicek otomatis.
+const BUILD_TIME = typeof __BUILD_TIME__ !== 'undefined' ? __BUILD_TIME__ : null;
+const dicekTeks = () => (BUILD_TIME ? `dicek otomatis ${fmtWaktu(BUILD_TIME)}` : 'dicek otomatis oleh workflow');
+
 function shortLabel(iso) {
   try {
     const d = new Date(iso);
@@ -40,7 +44,7 @@ const S = {
   route: 'ringkasan', detailKey: null,
   instQuery: '', instSort: 'pelamar', instDir: -1,
   formasiLoading: false, formasiError: null,
-  f: { q: '', instansi: '', jenjang: '', provinsi: '', jenis: '', lokasi: '', page: 1, perPage: 10 },
+  f: { q: '', instansi: '', jenjang: '', provinsi: '', jenis: '', jurusan: '', lokasi: '', page: 1, perPage: 10 },
   modalId: null
 };
 let cdTimer = null;
@@ -123,7 +127,7 @@ function viewRingkasan() {
         <div>
           <p class="hero-kicker">Seleksi CASN Nasional 2026 · 24 instansi pusat</p>
           <h1>Statistik pendaftar <span>CPNS 2026</span></h1>
-          <p class="hero-sub">Data pelamar rilis BKN ${esc(a.waktuLabel)}. Formasi resmi dari SSCASN BKN, disinkronkan ${esc(fmtWaktu(r.generatedAt))}.</p>
+          <p class="hero-sub">Data pelamar rilis BKN ${esc(a.waktuLabel)}. Formasi resmi dari SSCASN BKN, data terakhir berubah ${esc(fmtWaktu(r.generatedAt))} · ${esc(dicekTeks())}.</p>
         </div>
         <div class="hero-actions">
           <a class="btn primary" href="#/formasi">Buka daftar formasi</a>
@@ -154,8 +158,8 @@ function viewRingkasan() {
         </div>
       </div>
       <div class="hero-foot">
-        <div class="hero-cd"><span class="hl">Pendaftaran ditutup 21 Des 2026, 23.59 WIB</span><span id="countdown" class="countdown">…</span></div>
-        <p id="countdown-note" class="hero-note">Menghitung mundur ke penutupan pendaftaran (27 Nov – 21 Des 2026).</p>
+        <div class="hero-cd"><span class="hl">Pendaftaran ditutup 27 Des 2026, 23.59 WIB</span><span id="countdown" class="countdown">…</span></div>
+        <p id="countdown-note" class="hero-note">Menghitung mundur ke penutupan pendaftaran (27 Nov – 27 Des 2026). Diperpanjang dari semula 21 Desember.</p>
       </div>
     </div>
   </section>
@@ -232,7 +236,7 @@ function startCountdown() {
     if (diff <= 0) {
       el.textContent = 'Pendaftaran sudah ditutup';
       el.classList.add('closed');
-      if (note) note.textContent = 'Pendaftaran CPNS 2026 berakhir 21 Desember 2026 pukul 23.59 WIB. Lanjut ke tahap seleksi administrasi.';
+      if (note) note.textContent = 'Pendaftaran CPNS 2026 berakhir 27 Desember 2026 pukul 23.59 WIB. Lanjut ke tahap seleksi administrasi.';
       clearInterval(cdTimer);
       return;
     }
@@ -243,7 +247,7 @@ function startCountdown() {
     const pad = (x) => String(x).padStart(2, '0');
     el.textContent = d > 0 ? `${d} hari ${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(h)}:${pad(m)}:${pad(s)}`;
     if (note) note.textContent = d > 0
-      ? 'Menghitung mundur ke penutupan pendaftaran, 21 Desember 2026 pukul 23.59 WIB.'
+      ? 'Menghitung mundur ke penutupan pendaftaran, 27 Desember 2026 pukul 23.59 WIB.'
       : 'Kurang dari satu hari lagi! Pastikan pendaftaran sudah di-submit sebelum pukul 23.59 WIB.';
   };
   tick();
@@ -278,7 +282,7 @@ function viewInstansiList() {
     </div>
     <p class="small muted" id="instansi-count" style="margin:0 0 12px">${instansiCountText(sortedInstansi().length)}</p>
     <div id="instansi-list">${instansiListHtml()}</div>
-    <p class="small muted" style="margin:16px 0 0">Data pelamar: rilis BKN ${esc(D.applicants.waktuLabel)} (disalin dari pemberitaan). Data formasi: SSCASN BKN, disinkronkan ${esc(fmtWaktu(D.ringkas.generatedAt))}. Tanda <span class="pill warn">Belum ada rilis</span> berarti angka resmi belum tersedia.</p>
+    <p class="small muted" style="margin:16px 0 0">Data pelamar: rilis BKN ${esc(D.applicants.waktuLabel)} (disalin dari pemberitaan). Data formasi: SSCASN BKN, data terakhir berubah ${esc(fmtWaktu(D.ringkas.generatedAt))} · ${esc(dicekTeks())}. Tanda <span class="pill warn">Belum ada rilis</span> berarti angka resmi belum tersedia.</p>
   </div>`;
 }
 
@@ -371,7 +375,7 @@ function viewInstansiDetail(key) {
       <ul class="source-list">
         <li>Portal resmi instansi: <a href="${esc(ins.portal)}" target="_blank" rel="noopener">${esc(ins.portalNama)} ↗</a></li>
         ${ins.statistikUrl ? `<li>Statistik pelamar dari instansi: <a href="${esc(ins.statistikUrl)}" target="_blank" rel="noopener">${esc(ins.statistikUrl)} ↗</a></li>` : ''}
-        <li>Data formasi: <a href="https://sscasn.bkn.go.id/daftar-formasi" target="_blank" rel="noopener">SSCASN BKN — Daftar Formasi ↗</a> (disinkronkan ${esc(fmtWaktu(D.ringkas.generatedAt))})</li>
+        <li>Data formasi: <a href="https://sscasn.bkn.go.id/daftar-formasi" target="_blank" rel="noopener">SSCASN BKN — Daftar Formasi ↗</a> (data terakhir berubah ${esc(fmtWaktu(D.ringkas.generatedAt))} · ${esc(dicekTeks())})</li>
         ${latest ? `<li>Statistik pelamar: <a href="${esc(a.sumber.url)}" target="_blank" rel="noopener">${esc(a.sumber.nama)} ↗</a> — rilis BKN ${esc(a.waktuLabel)}, disalin dari pemberitaan.</li>` : ''}
         ${(a.sumberLain || []).map((s) => `<li>Sumber pembanding: <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.nama)} ↗</a></li>`).join('')}
       </ul>
@@ -458,6 +462,10 @@ async function loadFormasi() {
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     if (!data || !Array.isArray(data.rows) || data.rows.length < 1000) throw new Error('Data formasi tidak valid');
+    // Pecah daftar program studi per baris sekali saja untuk filter jurusan.
+    for (const r of data.rows) {
+      r._jur = String(r.pendidikan || '').split('|').map((s) => norm(s)).filter(Boolean);
+    }
     D.formasi = data;
     const jenjangSet = new Set();
     const provSet = new Set();
@@ -493,16 +501,23 @@ function viewFormasi() {
   return `
   <div class="view-head">
     <h1>Penjelajah formasi</h1>
-    <p>Cari formasi CPNS 2026 dari SSCASN BKN berdasarkan instansi, jenjang, provinsi/lokasi, dan nama jabatan.</p>
+    <p>Cari formasi CPNS 2026 dari SSCASN BKN berdasarkan instansi, jurusan, jenjang, provinsi/lokasi, dan nama jabatan.</p>
   </div>
   <div class="card">
     <div class="spread"><h2 style="margin:0">Filter formasi</h2><span class="pill green">Sumber resmi SSCASN</span></div>
-    <p class="small muted" style="margin:6px 0 10px">${fmt(D.ringkas.jumlahBaris)} baris formasi · ${fmt(D.ringkas.totalKebutuhan)} kebutuhan · ${D.ringkas.jumlahInstansi} instansi. Disinkronkan ${esc(fmtWaktu(D.ringkas.generatedAt))}.</p>
+    <p class="small muted" style="margin:6px 0 10px">${fmt(D.ringkas.jumlahBaris)} baris formasi · ${fmt(D.ringkas.totalKebutuhan)} kebutuhan · ${D.ringkas.jumlahInstansi} instansi. Data terakhir berubah ${esc(fmtWaktu(D.ringkas.generatedAt))} · ${esc(dicekTeks())}.</p>
     <div class="controls" style="margin-bottom:0">
-      <div class="field">
-        <label for="f-q">Nama jabatan</label>
-        <input id="f-q" type="search" placeholder="Contoh: penyuluh, perawat, analis" value="${esc(f.q)}" autocomplete="off" ${opts ? '' : 'disabled'}>
+      <div class="two">
+        <div class="field">
+          <label for="f-q">Nama jabatan</label>
+          <input id="f-q" type="search" placeholder="Contoh: penyuluh, perawat, analis" value="${esc(f.q)}" autocomplete="off" ${opts ? '' : 'disabled'}>
+        </div>
+        <div class="field">
+          <label for="f-jurusan">Jurusan / program studi</label>
+          <input id="f-jurusan" type="search" placeholder="Contoh: akuntansi, informatika, hukum" value="${esc(f.jurusan)}" autocomplete="off" ${opts ? '' : 'disabled'} aria-describedby="f-jurusan-hint">
+        </div>
       </div>
+      <p class="small muted" id="f-jurusan-hint" style="margin:-6px 0 0">Cocok dengan salah satu program studi yang tercantum di formasi. Bisa lebih dari satu kata, misalnya "manajemen informatika".</p>
       <div class="two">
         <div class="field">
           <label for="f-instansi">Instansi</label>
@@ -548,12 +563,14 @@ function viewFormasi() {
 
 function formasiFiltered() {
   const f = S.f;
-  const q = norm(f.q), lok = norm(f.lokasi);
+  const q = norm(f.q), lok = norm(f.lokasi), jur = norm(f.jurusan);
+  const jurWords = jur ? jur.split(' ').filter(Boolean) : null;
   const out = [];
   let kebutuhan = 0;
   for (const r of D.formasi.rows) {
     if (f.instansi && r.instansi !== f.instansi) continue;
     if (q && !norm(r.jabatan).includes(q)) continue;
+    if (jurWords && !jurWords.every((w) => (r._jur || []).some((t) => t.includes(w)))) continue;
     if (f.jenjang && !String(r.jenjang || '').split('|').some((j) => j.trim() === f.jenjang)) continue;
     if (f.provinsi) {
       if (f.provinsi === '__none__') { if (r.provinsi) continue; }
@@ -637,7 +654,7 @@ function renderFormasiResults() {
 function syncFormasiControls() {
   const f = S.f;
   const set = (id, val) => { const el = document.getElementById(id); if (el && el.value !== val) el.value = val; };
-  set('f-q', f.q); set('f-instansi', f.instansi); set('f-jenjang', f.jenjang); set('f-provinsi', f.provinsi); set('f-jenis', f.jenis); set('f-lokasi', f.lokasi);
+  set('f-q', f.q); set('f-instansi', f.instansi); set('f-jenjang', f.jenjang); set('f-provinsi', f.provinsi); set('f-jenis', f.jenis); set('f-jurusan', f.jurusan); set('f-lokasi', f.lokasi);
 }
 
 function openFormasiModal(id) {
@@ -739,6 +756,7 @@ function viewJadwal() {
       ${nowItems.length ? `Sedang berlangsung: ${nowItems.map((t) => esc(t.nama)).join(', ')}` : next ? `Belum masuk tahap berikutnya. Berikutnya: ${esc(next.nama)} (${esc(next.label)})` : 'Semua tahap seleksi sudah selesai.'}
     </div>
     <p class="small muted" style="margin:6px 0 0">Status dihitung dari jam perangkatmu. Jadwal mengikuti ${esc(j.sumber)}.</p>
+    ${j.catatan ? `<div class="notice warn" style="margin:12px 0 0"><strong>Jadwal diperbarui:</strong> ${esc(j.catatan)}</div>` : ''}
   </section>
 
   <div class="cols">
@@ -754,7 +772,7 @@ function viewJadwal() {
               <div class="tl-badges">
                 <span class="pill">${esc(t.tahap)}</span>
                 <span class="pill ${t.status === 'berlangsung' ? 'accent' : t.status === 'selesai' ? 'green' : ''}">${t.status === 'berlangsung' ? 'Berlangsung' : t.status === 'selesai' ? 'Selesai' : 'Akan datang'}</span>
-                ${t.no === 2 && t.status === 'berlangsung' ? '<span class="pill warn">Segera submit sebelum 23.59 WIB</span>' : ''}
+                ${t.no === 2 && t.status === 'berlangsung' ? '<span class="pill warn">Diperpanjang s.d. 27 Des · submit sebelum 23.59 WIB</span>' : ''}
               </div>
             </div>
           </div>`).join('')}
@@ -778,7 +796,7 @@ function viewJadwal() {
   <section class="card" id="tentang-data">
     <h2>Tentang data &amp; pembaruan</h2>
     <ul class="source-list">
-      <li><strong>Formasi:</strong> diambil otomatis dari endpoint publik portal SSCASN BKN (<a href="https://sscasn.bkn.go.id/daftar-formasi" target="_blank" rel="noopener">sscasn.bkn.go.id/daftar-formasi</a>), event "Seleksi CASN Nasional 2026". Terakhir disinkronkan ${esc(fmtWaktu(D.ringkas.generatedAt))}.</li>
+      <li><strong>Formasi:</strong> diambil otomatis dari endpoint publik portal SSCASN BKN (<a href="https://sscasn.bkn.go.id/daftar-formasi" target="_blank" rel="noopener">sscasn.bkn.go.id/daftar-formasi</a>), event "Seleksi CASN Nasional 2026". Data terakhir berubah ${esc(fmtWaktu(D.ringkas.generatedAt))} · ${esc(dicekTeks())}. Tanggal "data terakhir berubah" tetap sama selama isi formasi di SSCASN belum berubah.</li>
       <li><strong>Statistik pelamar:</strong> rilis berkala BKN <a href="https://www.instagram.com/bkngoidofficial/" target="_blank" rel="noopener">@bkngoidofficial</a> (Instagram/X). Rilis berupa infografik dan tidak bisa diambil otomatis tanpa login. Snapshot resmi ditambahkan ke berkas data terverifikasi.</li>
       <li><strong>Terakhir data pelamar:</strong> ${esc(D.applicants.waktuLabel)} · ${fmt(D.applicants.nasional.pelamar)} pelamar · ${fmt(D.applicants.nasional.submit)} submit.</li>
       <li><strong>Belum lengkap:</strong> Kemenpora belum ada rilis statistik pelamar maupun formasi di SSCASN. Selisih ${fmt(D.profil.seleksi.totalFormasiResmi - D.ringkas.totalKebutuhan)} formasi dari total resmi ${fmt(D.profil.seleksi.totalFormasiResmi)}.</li>
@@ -892,7 +910,7 @@ document.addEventListener('click', (e) => {
     const res = document.getElementById('formasi-results');
     if (res) res.scrollIntoView({ behavior: 'smooth', block: 'start' });
   } else if (act === 'reset-formasi') {
-    S.f = { ...S.f, q: '', instansi: '', jenjang: '', provinsi: '', jenis: '', lokasi: '', page: 1 };
+    S.f = { ...S.f, q: '', instansi: '', jenjang: '', provinsi: '', jenis: '', jurusan: '', lokasi: '', page: 1 };
     syncFormasiControls();
     renderFormasiResults();
   } else if (act === 'open-formasi') {
@@ -900,7 +918,7 @@ document.addEventListener('click', (e) => {
   } else if (act === 'close-modal') {
     closeModal();
   } else if (act === 'lihat-formasi-inst') {
-    S.f = { ...S.f, q: '', instansi: el.dataset.key, jenjang: '', provinsi: '', jenis: '', lokasi: '', page: 1 };
+    S.f = { ...S.f, q: '', instansi: el.dataset.key, jenjang: '', provinsi: '', jenis: '', jurusan: '', lokasi: '', page: 1 };
     if (location.hash === '#/formasi') { syncFormasiControls(); renderFormasiResults(); } else location.hash = '#/formasi';
   } else if (act === 'retry-formasi') {
     S.formasiError = null;
@@ -921,6 +939,9 @@ document.addEventListener('input', (e) => {
     debounce(renderInstansiList);
   } else if (t.id === 'f-q') {
     S.f.q = t.value; S.f.page = 1;
+    debounce(renderFormasiResults);
+  } else if (t.id === 'f-jurusan') {
+    S.f.jurusan = t.value; S.f.page = 1;
     debounce(renderFormasiResults);
   } else if (t.id === 'f-lokasi') {
     S.f.lokasi = t.value; S.f.page = 1;
